@@ -1,0 +1,60 @@
+// DAX measures for the Power BI model built from powerbi/data/*.csv
+// Relationships (single direction, many-to-one):
+//   fact_session[date_key]    -> dim_date[date_key]
+//   fact_session[service_key] -> dim_service[service_key]
+//   fact_session[channel_key] -> dim_channel[channel_key]
+//   fact_survey[date_key]     -> dim_date[date_key]
+//   fact_survey[service_key]  -> dim_service[service_key]
+//   dim_release[service_key]  -> dim_service[service_key]
+// Mark dim_date as the date table (dim_date[date]).
+
+Sessions Started = COUNTROWS ( fact_session )
+
+Online Started =
+CALCULATE ( [Sessions Started], dim_channel[channel_code] = "online" )
+
+Online Submitted =
+CALCULATE ( [Sessions Started], dim_channel[channel_code] = "online", fact_session[is_submitted] = TRUE () )
+
+Completion Rate = DIVIDE ( [Online Submitted], [Online Started] )
+
+Error Rate =
+DIVIDE (
+    CALCULATE ( [Sessions Started], dim_channel[channel_code] = "online", fact_session[is_error] = TRUE () ),
+    [Online Started]
+)
+
+Submissions = CALCULATE ( [Sessions Started], fact_session[is_submitted] = TRUE () )
+
+Digital Uptake = DIVIDE ( [Online Submitted], [Submissions] )
+
+Median Minutes to Submit =
+CALCULATE (
+    MEDIAN ( fact_session[minutes_to_submit] ),
+    dim_channel[channel_code] = "online", fact_session[is_submitted] = TRUE ()
+)
+
+P90 Decision Days = PERCENTILE.INC ( fact_session[decision_days], 0.9 )
+
+Service Standard Days = MAX ( dim_service[service_standard_days] )
+
+Meets Service Standard = IF ( [P90 Decision Days] <= [Service Standard Days], "Met", "Missed" )
+
+CSAT =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_survey ), fact_survey[is_satisfied] = TRUE () ),
+    COUNTROWS ( fact_survey )
+)
+
+Completion Rate Target = 0.80
+
+Completion Rate Status =
+VAR v = [Completion Rate]
+RETURN SWITCH ( TRUE (), ISBLANK ( v ), "Grey", v >= [Completion Rate Target], "Green",
+                v >= [Completion Rate Target] - 0.05, "Amber", "Red" )
+
+Completion Rate MoM Change =
+[Completion Rate] - CALCULATE ( [Completion Rate], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Completion Rate Fiscal YTD =
+CALCULATE ( [Completion Rate], DATESYTD ( dim_date[date], "03-31" ) )

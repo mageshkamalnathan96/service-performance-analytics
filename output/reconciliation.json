@@ -1,0 +1,9 @@
+{
+  "sessions_raw": 314264,
+  "sessions_clean": 310844,
+  "sessions_quarantined": 1546,
+  "sessions_duplicates": 1874,
+  "survey_raw": 24277,
+  "survey_clean": 23987,
+  "survey_quarantined": 290
+}

@@ -1,0 +1,8 @@
+table,rule,rows
+sessions,duplicate session_id removed,1874
+sessions,channel label standardized,3097
+sessions,quarantined: missing or unknown service_code,619
+sessions,quarantined: decided before submitted,616
+sessions,quarantined: start date in the future,311
+survey,quarantined: no matching session,193
+survey,quarantined: csat outside 1-5,97

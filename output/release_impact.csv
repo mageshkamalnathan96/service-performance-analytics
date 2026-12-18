@@ -1,0 +1,16 @@
+release_id,service_code,release_date,description,metric,effect,ci_low,ci_high,days_before,days_after,controls,verdict
+R-101,SAA,2026-03-10,Simplified income verification step,completion_rate,0.0785,0.0477,0.1092,28,28,"BRG,DLR",improved
+R-101,SAA,2026-03-10,Simplified income verification step,error_rate,-0.0036,-0.0108,0.0036,28,28,"BRG,DLR",no clear change
+R-101,SAA,2026-03-10,Simplified income verification step,csat,0.2336,0.1226,0.3447,28,28,"BRG,DLR",improved
+R-102,CRS,2026-04-01,Seasonal booking page refresh (visual only),completion_rate,-0.0136,-0.0342,0.007,28,28,"BRG,DLR",no clear change
+R-102,CRS,2026-04-01,Seasonal booking page refresh (visual only),error_rate,0.0003,-0.0059,0.0065,28,28,"BRG,DLR",no clear change
+R-102,CRS,2026-04-01,Seasonal booking page refresh (visual only),csat,-0.0503,-0.1301,0.0295,28,28,"BRG,DLR",no clear change
+R-103,BRG,2026-06-02,New address lookup component,completion_rate,-0.0681,-0.1015,-0.0347,28,20,"CRS,DLR,SAA",worsened
+R-103,BRG,2026-06-02,New address lookup component,error_rate,0.0311,0.0159,0.0462,28,20,"CRS,DLR,SAA",worsened
+R-103,BRG,2026-06-02,New address lookup component,csat,-0.3069,-0.4207,-0.1931,28,20,"CRS,DLR,SAA",worsened
+R-104,BRG,2026-06-23,Address lookup hotfix,completion_rate,0.0443,0.0145,0.074,28,28,"CRS,DLR,SAA",improved
+R-104,BRG,2026-06-23,Address lookup hotfix,error_rate,-0.0279,-0.0404,-0.0155,28,28,"CRS,DLR,SAA",improved
+R-104,BRG,2026-06-23,Address lookup hotfix,csat,0.2077,0.0989,0.3165,28,28,"CRS,DLR,SAA",improved
+R-105,DLR,2026-09-15,Photo upload redesign,completion_rate,0.0578,0.0352,0.0803,28,28,"BRG,CRS",improved
+R-105,DLR,2026-09-15,Photo upload redesign,error_rate,0.0044,-0.0023,0.011,28,28,"BRG,CRS",no clear change
+R-105,DLR,2026-09-15,Photo upload redesign,csat,0.1114,0.0319,0.191,28,28,"BRG,CRS",improved

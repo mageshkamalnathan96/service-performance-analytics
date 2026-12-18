@@ -1,0 +1,9 @@
+{
+  "placebo_tests": 120,
+  "false_positive_rate": 0.075,
+  "by_metric": {
+    "completion_rate": 0.025,
+    "csat": 0.175,
+    "error_rate": 0.025
+  }
+}

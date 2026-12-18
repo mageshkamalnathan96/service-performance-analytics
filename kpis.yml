@@ -1,0 +1,51 @@
+# KPI framework: one entry per KPI. "direction" says whether higher or lower is better.
+# amber_band is how far from target (in the KPI's own units) still counts as Amber.
+kpis:
+  - id: completion_rate
+    name: Online completion rate
+    definition: Online applications submitted / online applications started
+    unit: pct
+    target: 0.80
+    direction: higher
+    amber_band: 0.05
+    why: Shows whether Albertans can finish the service online without help.
+  - id: error_rate
+    name: System error rate
+    definition: Online sessions ending in a system error / online sessions started
+    unit: pct
+    target: 0.02
+    direction: lower
+    amber_band: 0.01
+    why: Early signal of defects and outages after a release.
+  - id: median_minutes
+    name: Median time to submit (minutes)
+    definition: Median minutes from start to submit for completed online applications
+    unit: minutes
+    target: 15
+    direction: lower
+    amber_band: 3
+    why: Effort the service asks of the user.
+  - id: p90_decision_days
+    name: Time to decision, 90th percentile (days)
+    definition: 90th percentile of days from submission to decision, all channels
+    unit: days
+    target_from_service: true
+    direction: lower
+    amber_band: 1
+    why: Whether 9 in 10 people get a decision within the published service standard.
+  - id: digital_uptake
+    name: Digital uptake
+    definition: Online submissions / submissions across all channels
+    unit: pct
+    target: 0.70
+    direction: higher
+    amber_band: 0.05
+    why: Progress of digital transformation and channel shift.
+  - id: csat
+    name: Customer satisfaction
+    definition: Share of survey responses rating satisfaction 4 or 5 out of 5
+    unit: pct
+    target: 0.75
+    direction: higher
+    amber_band: 0.05
+    why: How people feel about the service, from the post-service survey.
